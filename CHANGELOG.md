@@ -8,6 +8,14 @@ This is the canonical changelog for ChadVis. It follows [Keep a Changelog](https
 
 ### Changed
 
+- **CPM.cmake v0.40.0 → v0.43.2.** The vendored copy is the upstream release
+  asset byte-for-byte, its SHA-256 re-pinned in `cmake/Dependencies.cmake`
+  (`49a3bef9…`) and the fallback URL follows. 0.43.x fixes semicolon mangling in
+  a `CPMAddPackage(SOURCE …)` source override; `CPMAddPackage` is otherwise the
+  same API. **Not verified here** — no cmake on this device; the first configure
+  on the new machine hashes the vendored file before including it, so a bad
+  download fails immediately instead of surfacing later.
+
 - **Repository cleanup: comments, docs, dead artifacts, and an agent contract built for
   speed.** Comment lines in `src/` fell by 30–65% per file across 135 files
   (`SunoEndpoints.hpp` 583→432, `LoudnessAnalysis.hpp` 492→205,
@@ -156,6 +164,16 @@ build-fast/tests`, `./scripts/lint-qml.sh` (tracked as T0503).
   `offscreenVerdictMaxConcurrency` were previously asserted only in the GL
   spike, which skips headless; they are now pinned for every enum value plus an
   out-of-range cast in `unit_tests`. (T0463)
+- **`scripts/changelog.py` writes entries and rotates the file at a line
+  budget.** `add added|changed|fixed "<summary>" [--body]` inserts under
+  `[Unreleased]` in Keep a Changelog order and creates a missing subsection in
+  that order rather than appending it; `check` fails past 1500 lines (the
+  dispatch-only `changelog.yml` lane runs exactly that); `rotate` moves every
+  release older than the newest to `docs/changelogs/CHANGELOG-<year>.md` and
+  leaves a pointer, so the head keeps its shape. Archive index:
+  [`docs/changelogs/README.md`](docs/changelogs/README.md). **Not run here** —
+  no python3 on this device; first check on the new machine is
+  `./scripts/changelog.py check` and a `--help` read of the three verbs.
 
 ### Fixed
 

@@ -1,0 +1,43 @@
+# ===========================================================================
+# changelog.yml -- CHANGELOG.md stays readable by the next session.
+#
+# CHANGELOG.md is the canonical history, and every session reads its head. It
+# only grows, so past a line budget the file an agent cannot afford to read is
+# the one it must read. scripts/changelog.py owns both halves: `add` writes an
+# entry under [Unreleased], `rotate` moves everything older than the newest
+# release to docs/changelogs/CHANGELOG-<year>.md and leaves a pointer behind.
+#
+# This job only answers the one question that needs GitHub: is the file still
+# inside its budget? The rotate itself is a commit, so it is a local action
+# (`./scripts/changelog.py rotate`), not something a read-only lane does.
+# ===========================================================================
+
+name: changelog
+
+# DISPATCH ONLY, LIKE EVERY OTHER LANE HERE.
+#   No push or pull_request trigger: Actions minutes are scarce and a line count
+#   is a question python3 answers on the editing machine in milliseconds.
+#     gh workflow run changelog.yml --ref main
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: changelog-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changelog:
+    name: CHANGELOG inside its line budget
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check CHANGELOG length
+        run: ./scripts/changelog.py check

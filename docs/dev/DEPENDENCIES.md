@@ -49,12 +49,15 @@ install carries it. `file::presetsDir()` owns discovery; probe order in
 
 Two downloads at configure time, both pinned (T0089, T0389):
 
-- **CPM.cmake v0.40.0** is vendored in `cmake/` and tracked by git. Its SHA-256
-  (`7b354f3a…`) is verified on *every* configure, so a truncated or altered copy
-  fails with a clear message. A source export lacking it downloads into the
-  **build** directory (never the source tree), TLS-verified and
-  `EXPECTED_HASH`-pinned to the same hash. A cold configure needs no network on
-  the normal path.
+- **CPM.cmake v0.43.2** is vendored in `cmake/` and tracked by git. Its SHA-256
+  (`49a3bef9…`, re-pinned from v0.40.0 on 2026-12-16) is verified on *every*
+  configure, so a truncated or altered copy fails with a clear message. A source
+  export lacking it downloads into the **build** directory (never the source
+  tree), TLS-verified and `EXPECTED_HASH`-pinned to the same hash. A cold
+  configure needs no network on the normal path. 0.43.x fixes semicolons in a
+  `CPMAddPackage(SOURCE …)` source override; `CPMAddPackage` is otherwise the
+  same API. A configure on the new machine is the first check: the hash gate
+  runs before CPM is included, so an incomplete download cannot get further.
 - **The preset pack**, pinned and hash-checked as above.
 
 `version.txt` is a `CMAKE_CONFIGURE_DEPENDS` input: bumping it re-runs configure

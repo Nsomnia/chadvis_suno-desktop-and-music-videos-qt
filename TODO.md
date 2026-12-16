@@ -19,8 +19,8 @@ Suno routes: [`docs/suno_api/ENDPOINT-INVENTORY.md`](docs/suno_api/ENDPOINT-INVE
 ./scripts/task.sh release T0477
 ```
 
-Full closing sequence: `AGENTS.md` "Task loop". Claim before you start; never leave
-a claim on disk when you stop.
+Full closing sequence: `./scripts/task.sh help` and `AGENTS.md` Git. Claim before
+you start; never leave a claim on disk when you stop.
 
 ## Grammar
 
@@ -47,7 +47,7 @@ a claim on disk when you stop.
 without it. Finished items move here → `CHANGELOG.md` + `docs/dev/TODO-archive.md`.
 
 **Ranking is positional within the tier.** P0–P3. No computed score. Cold start:
-T0346 → T0334 → T0391 → T0417/T0463; T0395/T0396 for structure, T0405 behind T0397.
+T0346 → T0334 → T0391 → T0417/T0507; T0395/T0396 for structure, T0405 behind T0397.
 `SunoController` is already a facade — do not split it by size alone.
 
 ## P0 — product broken, data corrupted, or secret exposed
@@ -260,12 +260,15 @@ T0346 → T0334 → T0391 → T0417/T0463; T0395/T0396 for structure, T0405 behi
       strings means doing T0117, not inventing a wrapper that does not exist.
       No code change. STATUS/T0085.log.
 
-- [ ] T0461 **Make token-efficiency guidance portable and fail-open** (`docs/dev/SKILLS.md`, `.kilo/rules/rtk-rules.md`, `.opencode/skills/`, `.opencode/opencode.jsonc`) #cleanup
+- [ ] T0505 **Make token-efficiency guidance portable and fail-open** (`docs/dev/SKILLS.md`, `.kilo/rules/rtk-rules.md`, `.opencode/skills/`, `.opencode/opencode.jsonc`) #cleanup
       Audit: RTK guidance exists only for Kilo; OpenCode has no active plugin configured; no `caveman` skill exists in this repository. Add a compact shared skill/rule for targeted reads, batched calls, concise output, and RTK only when available. Treat caveman style as optional for summaries, never code/docs; verify any plugin's source and compatibility before enabling it. No build/runtime dependency and no false claim that a tool is installed.
-- [ ] T0462 **Specify safe autonomous task orchestration across harnesses** (`docs/dev/SKILLS.md`, `.opencode/skills/planning-and-task-breakdown/SKILL.md`) #cleanup
+      Renumbered from T0461: that id was reused by the merged hy4free fix (`STATUS/T0461.log`, `parseDuration`).
+- [ ] T0506 **Specify safe autonomous task orchestration across harnesses** (`docs/dev/SKILLS.md`, `.opencode/skills/planning-and-task-breakdown/SKILL.md`) #cleanup
       The existing `AGENTS.md` already says to continue without asking for routine work; make the planning skill operational: choose the highest eligible P-tier item, honor dependencies/write-set conflicts/leases, parallelize only disjoint work, and keep integration + verification with the orchestrator. Ask only for owner-only evidence, consent, irreversible actions, or product decisions; record external blockers and continue with the next eligible item. Change `AGENTS.md` only if this audit finds a rule gap.
-- [ ] T0463 **Split SunoBridge into domain-specific QML adapters** (`src/qml_bridge/SunoBridge.cpp`, `src/qml_bridge/SunoBridge.hpp`, `src/qml_bridge/`, `tests/unit/qml_bridge/`) #cleanup (after: T0417)
+      Renumbered from T0462: that id was reused by the merged hy4free fix (`STATUS/T0462.log`, `formatLine`).
+- [ ] T0507 **Split SunoBridge into domain-specific QML adapters** (`src/qml_bridge/SunoBridge.cpp`, `src/qml_bridge/SunoBridge.hpp`, `src/qml_bridge/`, `tests/unit/qml_bridge/`) #cleanup (after: T0417)
       The 1886-line TU / 539-line header still combine library, account/auth, discovery/notifications, playlists, generation/upload, and clip-detail state and forwarding; mutations and downloads already have section objects. After T0417 maps the public callers, extract cohesive domain adapters while retaining the current singleton/API as a compatibility facade. Preserve signal/property semantics and singleton lifetime; keep the existing QML module target unless build measurements justify a split. Verify bridge tests, QML registration, and the full build.
+      Renumbered from T0463: that id was reused by the merged hy4free fix (`STATUS/T0463.log`, render-verdict coverage).
 
 - [ ] T0093 No warnings-as-errors, clang-format/clang-tidy enforced nowhere (`Compiler.cmake:80-83`, `.github/`) #risk-medium
       Add non-blocking `git clang-format --diff main` report step.

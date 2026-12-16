@@ -22,7 +22,7 @@ Layout: `src/` (`audio`, `core`, `lyrics`, `qml`, `qml_bridge`, `recorder`,
 | Topic | Owner |
 | --- | --- |
 | Work queue | `TODO.md` — record discovered defects/debt there as you find them |
-| Change history | `CHANGELOG.md` (`[Unreleased]`) — update in the same commit as behaviour |
+| Change history | `CHANGELOG.md` (`[Unreleased]`) — `./scripts/changelog.py add`; rotates at 1500 lines |
 | Architecture, invariants | `docs/dev/ARCHITECTURE.md`, `docs/dev/INVARIANTS.md` |
 | Testing, manual QA | `docs/dev/TESTING.md`, `docs/dev/manual-qa.md` |
 | Dependencies, release | `docs/dev/DEPENDENCIES.md`, `docs/dev/RELEASING.md` |

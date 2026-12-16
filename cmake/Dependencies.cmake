@@ -107,8 +107,8 @@ endif()
 # ---------------------------------------------------------------------------
 # CPM.cmake bootstrap (vendored + hash-verified; fetched only as a fallback)
 # ---------------------------------------------------------------------------
-# CPM.cmake v0.40.0 is vendored, tracked by git, and byte-identical to the
-# upstream release asset (verified 2026-11-11). The normal path therefore never
+# CPM.cmake v0.43.2 is vendored, tracked by git, and byte-identical to the
+# upstream release asset (re-pinned 2026-12-16; v0.40.0 before it). The normal path never
 # touches the network and a cold/offline configure works. The old fallback had
 # three problems (T0089, T0389): it did `file(DOWNLOAD)` straight INTO the
 # source tree (overwriting a tracked file), with no TLS verification, no status
@@ -120,7 +120,7 @@ endif()
 # A source export that lacks the vendored file downloads into the BUILD tree
 # (never the source tree), TLS-verified and pinned to the same hash.
 set(_chadvis_cpm_sha256
-    "7b354f3a5976c4626c876850c93944e52c83ec59a159ae5de5be7983f0e17a2a")
+    "49a3bef91ceb65bb66d57255e12d1ffd22abc2f6408fa9fe4534c544a2f232aa")
 set(_chadvis_cpm_vendored "${CMAKE_SOURCE_DIR}/cmake/CPM.cmake")
 
 if(EXISTS "${_chadvis_cpm_vendored}")
@@ -128,7 +128,7 @@ if(EXISTS "${_chadvis_cpm_vendored}")
 else()
     set(_chadvis_cpm_file "${CMAKE_BINARY_DIR}/_deps/CPM.cmake")
     file(DOWNLOAD
-         "https://github.com/cpm-cmake/CPM.cmake/releases/download/v0.40.0/CPM.cmake"
+         "https://github.com/cpm-cmake/CPM.cmake/releases/download/v0.43.2/CPM.cmake"
          "${_chadvis_cpm_file}"
          EXPECTED_HASH "SHA256=${_chadvis_cpm_sha256}"
          TLS_VERIFY ON
@@ -139,7 +139,7 @@ else()
     if(NOT _chadvis_cpm_code EQUAL 0)
         file(REMOVE "${_chadvis_cpm_file}")
         message(FATAL_ERROR
-            "CPM.cmake v0.40.0 could not be fetched (${_chadvis_cpm_code} "
+            "CPM.cmake v0.43.2 could not be fetched (${_chadvis_cpm_code} "
             "${_chadvis_cpm_text}). Restore cmake/CPM.cmake from git or check "
             "the network; the build will not continue with an unverified CPM.")
     endif()
@@ -152,7 +152,7 @@ file(SHA256 "${_chadvis_cpm_file}" _chadvis_cpm_actual)
 if(NOT _chadvis_cpm_actual STREQUAL _chadvis_cpm_sha256)
     message(FATAL_ERROR
         "CPM.cmake SHA-256 mismatch: expected ${_chadvis_cpm_sha256}, got "
-        "${_chadvis_cpm_actual}. Restore the vendored v0.40.0 file from git "
+        "${_chadvis_cpm_actual}. Restore the vendored v0.43.2 file from git "
         "(cmake/CPM.cmake); do not build against an altered CPM.")
 endif()
 unset(_chadvis_cpm_actual)
