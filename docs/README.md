@@ -74,16 +74,17 @@ implementation convenience, **not** evidence.
 | [Roadmap and pivot plan](PIVOT_PLAN.md) | The Suno-first direction, binding rules, phase plan. |
 | [Backlog](../TODO.md) | The live work tracker, single source for task state. |
 | [Archive](dev/TODO-archive.md) | Completed, dropped and refuted backlog items. Append-only. |
-| [Agent rules](../AGENTS.md) | Task loop, model policy, build/test, evidence and secret handling. |
+| [Agent rules](../AGENTS.md) | What this is, build/test and the traps, code conventions, Suno rules, CI, Git. |
 | [PII scrub plan](PII_SCRUB_PLAN.md) | **Proposed, not executed.** Rewriting account identifiers out of git history. |
-| [Changelog](../CHANGELOG.md) | Released changes. |
+| [Changelog](../CHANGELOG.md) | `[Unreleased]` plus the newest release; `./scripts/changelog.py` writes it. |
+| [Changelog archive](changelogs/README.md) | Releases rotated out of `CHANGELOG.md` past its 1500-line budget. |
 | [Legacy changelog](CHANGELOG_LEGACY.md) | Pre-1.1.0 history. |
 | [History](lore/HISTORY.md) | Project chronology, including the 2026-08-26 pivot. |
 | [Manifesto](lore/MANIFESTO.md) | Why this project exists, in the authors' own words. |
 
 ## For agents
 
-[`AGENTS.md`](../AGENTS.md) is the contract: task loop, model policy, build and test
-commands, evidence grades, secret handling. Do not restate it here. The two rules a
+[`AGENTS.md`](../AGENTS.md) is the contract: what this is, build and test commands,
+code conventions, Suno rules, CI and Git. Do not restate it here. The two rules a
 doc reader needs: never promote `[LEAD]` to `[T1]` without a human capture, and never
 wire a route from `OBSERVED-LEADS.md`.
