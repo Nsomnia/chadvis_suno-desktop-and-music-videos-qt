@@ -47,6 +47,18 @@ python3 scripts/check-theme-contrast.py
 Profiles: `--fast`, `--debug`, `--release`, `--tsan`/`--asan`/`--ubsan` (each
 keeps its own `build-<profile>/`; never mix flags across trees).
 
+## New machine (first session)
+
+```bash
+git clone https://github.com/Nsomnia/chadvis-projectm-qt.git
+cd chadvis-projectm-qt
+./build.sh --tests --test        # nothing has been compiled since 2026-12-04
+```
+
+Prerequisites: `docs/user/INSTALL.md`. T0503 owns the first build on the new
+machine and `STATUS/T0503.log` is where its result goes; read the failing gate
+before claiming a feature works. After that: `./scripts/task.sh next`.
+
 **Testing traps:**
 
 - `ctest --test-dir build` discovers **zero** tests and still exits 0. Use

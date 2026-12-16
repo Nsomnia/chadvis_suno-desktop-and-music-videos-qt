@@ -174,6 +174,13 @@ build-fast/tests`, `./scripts/lint-qml.sh` (tracked as T0503).
   [`docs/changelogs/README.md`](docs/changelogs/README.md). **Not run here** —
   no python3 on this device; first check on the new machine is
   `./scripts/changelog.py check` and a `--help` read of the three verbs.
+- **A portable token-efficiency skill and a new-machine block in `AGENTS.md`.**
+  `.opencode/skills/token-efficiency/SKILL.md` writes down what any harness can
+  do (targeted reads, batched calls, concise output) and keeps RTK to the one
+  harness that has it — `.kilo/rules/rtk-rules.md` — instead of prefixed commands
+  that would fail on OpenCode. `AGENTS.md` gains the six-line first-session
+  sequence for a fresh clone, pointing the first build at T0503 and the
+  prerequisites at `docs/user/INSTALL.md` (T0505, now written).
 
 ### Fixed
 

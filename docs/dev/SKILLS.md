@@ -75,6 +75,7 @@ repository.
 | `suno-capture-client` | Evidence grades, fail-closed host policy, the one-owner HTTP policy, credential/log hygiene. | 2026-10-20 |
 | `projectm-gl-render` | Framebuffer-0 rule, leak-instead-of-wrong-namespace-delete, GL test fixture traps. | 2026-10-20 |
 | `chadvis-audio-recorder` | Total PCM conversion, split format-context ownership, PTS, the sanitizer gate. | 2026-10-20 |
+| `token-efficiency` | Portable token discipline: targeted reads, batched calls, concise output, RTK only where it exists. No build/runtime dependency. | 2026-12-16 |
 
 `chadvis-verify` and the other three are complementary: verify owns *how to build
 and test*, the rest own *what is true in their subsystem*. Where `INVARIANTS.md`
@@ -83,12 +84,14 @@ already owns a fact, the skill links instead of copying.
 ## Token-efficiency tooling
 
 The only checked-in RTK guidance is Kilo-specific:
-[`.kilo/rules/rtk-rules.md`](../../.kilo/rules/rtk-rules.md). OpenCode's plugin
-list in [`.opencode/opencode.jsonc`](../../.opencode/opencode.jsonc) has no active
+[`.kilo/rules/rtk-rules.md`](../../.kilo/rules/rtk-rules.md). The portable rules
+are now a skill, [`token-efficiency`](../../.opencode/skills/token-efficiency/SKILL.md):
+targeted reads, batched calls, concise output, RTK only where the binary exists,
+and no build or runtime dependency on any of it. OpenCode's plugin list in
+[`.opencode/opencode.jsonc`](../../.opencode/opencode.jsonc) still has no active
 plugin, and no `caveman` skill exists in this repository — these are not enabled
-capabilities in every harness. A portable project skill stays useful without a
-shell, RTK binary or third-party plugin; terse "caveman" output is an optional
-summary style, never a substitute for clear code or documentation. Verify plugin
+capabilities in every harness. Terse "caveman" output is an optional summary
+style, never a substitute for clear code or documentation. Verify plugin
 provenance and compatibility before enabling one.
 
 ## Gaps no public skill fills
